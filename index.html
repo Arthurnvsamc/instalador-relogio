@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://api.github.com">
+<title>Instalar no relógio</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; background: #15171a; color: #e9ecef; }
+  main { max-width: 620px; margin: 0 auto; padding: 28px 20px 40px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .sub, .hint { color: #9aa3ab; }
+  .hint { font-size: 14px; }
+  .box { background: #1c1f23; border-radius: 14px; padding: 18px; margin-top: 16px; }
+  input[type=password] { width: 100%; font: inherit; padding: 10px; border-radius: 8px; border: 1px solid #3b4148; background: #15171a; color: inherit; margin: 6px 0; }
+  button { font: inherit; border: 0; border-radius: 10px; padding: 11px 20px; cursor: pointer; background: #2a2f35; color: #e9ecef; }
+  .prim { background: #2fbf71; color: #08140d; font-weight: 600; }
+  a { color: #6fd69f; }
+  #status { margin-top: 16px; min-height: 24px; }
+  #status.ok { color: #a9f0c6; }
+  #status.erro { color: #ffb4b4; }
+  #resultado { text-align: center; }
+  #qr { width: 320px; max-width: 100%; margin: 0 auto 10px; background: #fff; border-radius: 12px; padding: 6px; }
+  #qr svg { display: block; width: 100%; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Instalar no relógio</h1>
+  <p class="sub">Escolha o <b>.zab</b> do app e leia o QR code no app Zepp. Não precisa da mesma rede.</p>
+
+  <div class="box">
+    <label for="chave">Chave de acesso do GitHub</label>
+    <input type="password" id="chave" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    <label class="hint"><input type="checkbox" id="lembrar"> Lembrar neste navegador (só em computador de confiança)</label>
+    &nbsp; <button id="esquecer">Esquecer</button>
+    <details class="hint">
+      <summary>Como criar a chave</summary>
+      Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.
+      Em <b>Repository access</b>, escolha <b>Only select repositories</b> e marque só <b>instalador-relogio</b>.
+      Em <b>Permissions</b>, adicione <b>Contents: Read and write</b>. Gere e copie a chave.
+    </details>
+  </div>
+
+  <div class="box">
+    <button class="prim" id="escolher">Escolher arquivo .zab</button>
+    <span class="hint">ou arraste para a página</span>
+    <input type="file" id="arquivo" accept=".zab" hidden>
+    <p class="hint">O pacote convertido fica <b>público</b> no repositório até você enviar outro ou removê-lo.</p>
+  </div>
+
+  <div id="status" role="status"></div>
+
+  <div class="box" id="resultado" hidden>
+    <div id="qr"></div>
+    <b id="app"></b>
+    <div class="hint" id="meta"></div>
+    <p>App Zepp: <b>Perfil → T-Rex 3 → Modo desenvolvedor → Mini Program → escanear</b></p>
+    <button id="apagar">Remover o pacote publicado</button>
+  </div>
+</main>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
